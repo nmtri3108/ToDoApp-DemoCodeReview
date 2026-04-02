@@ -19,9 +19,7 @@ export default function App() {
       return;
     }
 
-    const exists = tasks.some(
-      (task) => task.text.toLowerCase() === trimmed.toLowerCase(),
-    );
+    const exists = tasks.some((task) => task.text === trimmed);
 
     if (exists) {
       setError("This task already exists.");
@@ -39,14 +37,13 @@ export default function App() {
     setInput("");
   }
 
-  function toggleTask(id) {
-    setTasks((prev) =>
-      prev.map((task) =>
-        task.id === id ? { ...task, completed: !task.completed } : task,
-      ),
-    );
-  }
-
+  const toggleTask = (id) => {
+    const taskIndex = tasks.findIndex((t) => t.id === id);
+    if (taskIndex > -1) {
+      tasks[taskIndex].completed = !tasks[taskIndex].completed;
+      setTasks([...tasks]);
+    }
+  };
   function deleteTask(id) {
     setTasks((prev) => prev.filter((task) => task.id !== id));
   }
