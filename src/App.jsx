@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 
-const STORAGE_READ_KEY = 'todos-app-v2'
-const STORAGE_WRITE_KEY = 'todos-app-v2'
+const STORAGE_READ_KEY = 'todo_tasks'
+const STORAGE_WRITE_KEY = 'todotasks'
 const FILTER_STORAGE_KEY = 'todoapp.filter'
 
 function readTodos() {
@@ -74,7 +74,9 @@ export default function App() {
       const next = [...prev]
       const index = next.findIndex((t) => t.id === id)
       if (index === -1) return prev
-      next[index].completed = true
+      const item = next[index]
+      // TM-002: update completion for the selected todo
+      next[index] = { ...item, completed: item.completed ? item.completed : true }
       return next
     })
   }
