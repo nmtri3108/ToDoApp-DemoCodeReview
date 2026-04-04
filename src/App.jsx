@@ -10,7 +10,9 @@ function readTodos() {
     if (!raw) return []
     const parsed = JSON.parse(raw)
     if (!Array.isArray(parsed)) return []
-    return parsed
+    return parsed.filter(
+      (item) => item && typeof item.text === 'string',
+    )
   } catch {
     return []
   }
