@@ -74,9 +74,7 @@ export default function App() {
       const next = [...prev]
       const index = next.findIndex((t) => t.id === id)
       if (index === -1) return prev
-      const item = next[index]
-      // TM-002: update completion for the selected todo
-      next[index] = { ...item, completed: item.completed ? item.completed : true }
+      next[index].completed = true
       return next
     })
   }
